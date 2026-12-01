@@ -3,7 +3,8 @@
 // ===================================================================================================
 // Date        Case        Description                                                      Release
 // ----------  ----------  -------------------------------------------------                ----------
-// 2026-11-25  86983793    BlackLine – Error in IC P&L Data Extraction                      2026.xx.xx
+// 2026-11-25  86983793    BlackLine – Error in IC P&L Data Extraction                      2026.48.01
+// 2026-12-03  86983793    87268547  FW: GL Entry Posting Description i Business Central    2026.49.01
 // ===================================================================================================
 
 codeunit 50500 "Reconciliation Generate Data"
@@ -712,7 +713,10 @@ codeunit 50500 "Reconciliation Generate Data"
 
                         BTReconGLOutboundEntry."G/L Account No." := GLEntry."G/L Account No.";
                         BTReconGLOutboundEntry."Posting Date" := GLEntry."Posting Date";
-                        BTReconGLOutboundEntry.Description := CleanRow(GLEntry.Description);
+                        //<NF>   86983793    87268547  FW: GL Entry Posting Description i Business Central
+                        //BTReconGLOutboundEntry.Description := CleanRow(GLEntry.Description);
+                        BTReconGLOutboundEntry.Description := CopyStr(CleanRow(GLEntry.Description), 1, MaxStrLen(BTReconGLOutboundEntry.Description));
+                        //</NF>   86983793    87268547  FW: GL Entry Posting Description i Business Central
 
                         BTReconGLOutboundEntry."Currency Code" := GeneralLedgerSetup."LCY Code";
                         BTReconGLOutboundEntry.Amount := GLEntry.Amount;
