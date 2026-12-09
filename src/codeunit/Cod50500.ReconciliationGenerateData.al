@@ -4,7 +4,7 @@
 // Date        Case        Description                                                      Release
 // ----------  ----------  -------------------------------------------------                ----------
 // 2026-11-25  86983793    BlackLine – Error in IC P&L Data Extraction                      2026.48.01
-// 2026-12-03  87268547    FW: GL Entry Posting Description i Business Central              2026.49.01
+// 2026-12-03  87268547    FW: GL Entry Posting Description i Business Central              2026.50.01
 // ===================================================================================================
 
 codeunit 50500 "Reconciliation Generate Data"
