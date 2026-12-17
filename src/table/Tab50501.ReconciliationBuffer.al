@@ -1,3 +1,10 @@
+// ===================================================================================================
+// CHANGE LOG
+// ===================================================================================================
+// Date        Case        Description                                                      Release
+// ----------  ----------  -------------------------------------------------                ----------
+// 2026-12-17  88286925  Reconciliation Consolidation GL Entry api                          2026.51.01
+// ===================================================================================================
 table 50501 "Reconciliation Buffer"
 {
     DataClassification = ToBeClassified;
@@ -17,7 +24,10 @@ table 50501 "Reconciliation Buffer"
         {
             Caption = 'Posting Date';
         }
-        field(12; Description; Text[50])
+        //<NF> 88286925  Reconciliation Consolidation GL Entry api
+        //field(12; Description; Text[50])
+        field(12; Description; Text[100])
+        //<NF> 88286925  Reconciliation Consolidation GL Entry api
         {
             Caption = 'Description';
         }
