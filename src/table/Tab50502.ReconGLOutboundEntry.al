@@ -5,6 +5,7 @@
 // ----------  ----------  -------------------------------------------------                ----------
 // 2026-11-25  86983793    BlackLine – Error in IC P&L Data Extraction                      2026.48.01
 // 2026-12-03  86983793    87268547  FW: GL Entry Posting Description i Business Central    2026.49.01
+// 2026-12-17  88286925  Reconciliation Consolidation GL Entry api                          2026.51.01
 // ===================================================================================================
 
 table 50502 "Recon. G/L Outbound Entry"
@@ -17,8 +18,10 @@ table 50502 "Recon. G/L Outbound Entry"
         field(1; "Entry No."; Integer) { }
         field(10; "G/L Account No."; Code[20]) { TableRelation = "G/L Account"; }
         field(11; "Posting Date"; Date) { ClosingDates = true; }
-        //field(12; Description; Text[50]) { }
-        field(12; Description; Text[50]) { }
+        //<NF> 88286925  Reconciliation Consolidation GL Entry api
+        //field(12; Description; Text[500]) { }
+        field(12; Description; Text[100]) { }
+        //</NF> 88286925  Reconciliation Consolidation GL Entry api
         field(13; Amount; Decimal) { AutoFormatType = 1; }
         field(14; "IC Partner Code"; Code[20]) { TableRelation = "IC Partner"; }
         field(15; "Remaining Amount"; Decimal) { Editable = false; }
